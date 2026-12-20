@@ -1,0 +1,20 @@
+name: CruGuard
+version: '${version}'
+main: me.cruguard.CruGuard
+api-version: '1.21'
+author: CruGuard
+description: Lightweight movement and combat anomaly detection for Paper servers.
+
+commands:
+  cruguard:
+    description: CruGuard administration
+    usage: /cruguard reload
+    permission: cruguard.admin
+
+permissions:
+  cruguard.admin:
+    description: Allows CruGuard administration
+    default: op
+  cruguard.bypass:
+    description: Exempts a player from CruGuard checks
+    default: op

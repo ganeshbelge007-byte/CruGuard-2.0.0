@@ -1,0 +1,29 @@
+# CruGuard 1.0.0
+# Detection is intentionally conservative. Tune on a test server before live use.
+punishment:
+  duration-seconds: 259200
+  reason: "Unfair Advantage"
+  kick-message: "&cCruGuard AntiCheat\n&fYou have been banned for 3 days.\n&7Reason: &c%reason%"
+
+detection:
+  # Number of confirmed flags required before a ban.
+  flags-to-ban: 3
+  # Movement checks are heuristic and may need tuning for custom movement plugins.
+  speed:
+    enabled: true
+    max-blocks-per-tick: 0.82
+  fly:
+    enabled: true
+    # Consecutive airborne ticks with almost no vertical change.
+    hover-ticks: 28
+    vertical-change-threshold: 0.025
+  combat:
+    enabled: true
+    max-attacks-per-second: 22
+    max-reach: 4.15
+
+messages:
+  prefix: "&8[&cCruGuard&8] "
+  alert: "&c%player% &7flagged for &f%check% &8(&c%flags%&8)"
+  ban-broadcast: "&c%player% &7was banned by CruGuard. &8Reason: &f%reason%"
+  reload: "&aCruGuard configuration reloaded."
